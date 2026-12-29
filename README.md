@@ -10,7 +10,7 @@ All AWS infrastructure lives here, following the myangler-web pattern: Next.js s
 - `modules/auth` — invitation-only Cognito pool and browser client.
 - `modules/api` — Cognito browser API, scoped-token machine API, and arm64 API/authorizer Lambdas.
 - `modules/storage` — on-demand DynamoDB single table.
-- `modules/monitoring` — console-visible CloudWatch alarms and an AWS Budgets cost guardrail (no notifications).
+- `modules/monitoring` — monthly AWS budget (no notifications).
 - `environments/prod` — production composition and S3 backend.
 - `global` — Terraform state bucket and the account-wide API Gateway CloudWatch logging role.
 
@@ -30,7 +30,7 @@ From this repository, log in with the AWS CLI, set `LANGLER_AWS_ACCOUNT_ID` to t
 
 Provision an invited account after the first deploy with `./scripts/create-user.sh learner@example.com`. Cognito emails the temporary credential and requires the user to choose a permanent password on first sign-in.
 
-See `docs/owner-runbook.md` for the full set of owner operations: deploying, rolling back, provisioning users, refreshing reference data, rotating agent tokens, and reading the alarms in the CloudWatch console.
+See `docs/owner-runbook.md` for the full set of owner operations: deploying, rolling back, provisioning users, refreshing reference data, rotating agent tokens, and checking CloudWatch logs and the monthly budget.
 
 ## State
 

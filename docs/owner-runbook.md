@@ -156,28 +156,18 @@ gone.
 
 ## Watching for trouble
 
-`environments/prod` provisions a `monitoring` module with CloudWatch alarms
-and an AWS Budgets guardrail. Nothing here sends a notification — this is a
-single-owner, invite-only app with no on-call, so every alarm and the budget
-exist purely to be checked in the AWS console, not to page anyone:
+Check AWS Budgets for monthly spend and forecast. The production
+`monitoring` module sets a monthly budget (`monthly_budget_usd`, default $10)
+without notifications.
 
-- **CloudWatch → Alarms**: Lambda errors/throttles (api and machine-authorizer
-  functions), 5xx responses from either HTTP API, DynamoDB read/write
-  throttling events, and a DynamoDB consumed-capacity spike
-  (`dynamodb_consumed_capacity_threshold`, default 1000 units summed over 5
-  minutes — a cost/usage signal distinct from throttling, since the table
-  runs on-demand). All alarms treat missing data as "not breaching," since no
-  traffic is the expected steady state, not a failure.
-- **AWS Budgets** (`monthly_budget_usd`, default $10): shows spend-to-date
-  and forecast for the month, console-only.
+In CloudWatch Metrics, check Errors and Throttles for the API and authorizer
+Lambda functions and 5xx responses for both HTTP APIs.
 
 CloudWatch Logs for both Lambdas retain 14 days; API Gateway access logs
 (also 14 days) let you correlate a specific request across both log groups
 by `requestId` — the Lambda's own structured log lines carry the same id.
 X-Ray active tracing is enabled on both functions for latency
-investigation. Revisit `dynamodb_consumed_capacity_threshold` and
-`monthly_budget_usd` after a month of real usage data — the defaults are
-starting points, not tuned figures.
+investigation. Revisit `monthly_budget_usd` after a month of real usage data.
 
 ## Setting up the agent harness
 
