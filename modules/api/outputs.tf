@@ -24,11 +24,11 @@ output "authorizer_lambda_name" {
 }
 
 output "api_id" {
-  description = "Browser HTTP API id, for CloudWatch API Gateway alarm dimensions"
+  description = "Browser HTTP API ID"
   value       = aws_apigatewayv2_api.api.id
 }
 
 output "machine_api_id" {
-  description = "Machine-token HTTP API id, for CloudWatch API Gateway alarm dimensions"
+  description = "Machine-token HTTP API ID"
   value       = aws_apigatewayv2_api.machine.id
 }

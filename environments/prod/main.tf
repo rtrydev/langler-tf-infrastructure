@@ -42,13 +42,8 @@ module "api" {
 module "monitoring" {
   source = "../../modules/monitoring"
 
-  name                     = local.name
-  monthly_budget_usd       = var.monthly_budget_usd
-  table_name               = module.storage.table_name
-  api_function_name        = module.api.lambda_name
-  authorizer_function_name = module.api.authorizer_lambda_name
-  http_api_id              = module.api.api_id
-  machine_api_id           = module.api.machine_api_id
+  name               = local.name
+  monthly_budget_usd = var.monthly_budget_usd
 }
 
 module "reference_assets" {
